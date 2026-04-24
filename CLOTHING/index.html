@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>URBAN FUSION | Streetwear & Custom Art</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #f0f0f0;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e0b05a;
+            border-radius: 10px;
+        }
+
+        /* ----- NAVIGATION (VISIBLE & ACTIVE) ----- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: #000000dd;
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e0b05a55;
+            transition: 0.2s;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            background: linear-gradient(145deg, #e0b05a, #c4923a);
+            width: 48px;
+            height: 48px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #0a0a0a;
+            box-shadow: 0 0 12px rgba(224,176,90,0.5);
+        }
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e0b05a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-text span {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+            color: #e0b05a;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #eee;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            position: relative;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active-nav {
+            color: #e0b05a;
+        }
+        .nav-links a.active-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #e0b05a;
+            border-radius: 2px;
+        }
+        .cart-icon {
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #eee;
+        }
+        .cart-icon:hover {
+            color: #e0b05a;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 80vh;
+            background: linear-gradient(107deg, #0a0a0a 20%, #1e1a10 100%), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1600&auto=format');
+            background-blend-mode: overlay;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 1px solid #e0b05a30;
+        }
+        .hero-overlay h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+        .hero-overlay p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 1rem auto;
+            color: #ddd;
+        }
+        .cta-btn {
+            background: #e0b05a;
+            border: none;
+            padding: 12px 34px;
+            font-weight: 800;
+            border-radius: 40px;
+            color: #0a0a0a;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+        }
+        .cta-btn:hover {
+            background: #f5c879;
+            transform: translateY(-3px);
+        }
+
+        /* Category Filter BUTTONS — standalone categories */
+        .categories-section {
+            padding: 2rem 5% 0rem;
+            text-align: center;
+        }
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0 2rem;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #e0b05a;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            color: #eee;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #e0b05a;
+            border-color: #e0b05a;
+            color: #0a0a0a;
+        }
+
+        /* ART SHOWCASE - custom art on shirts/pants (standalone creative category) */
+        .art-showcase {
+            background: #121212;
+            margin: 2rem 5%;
+            padding: 2rem;
+            border-radius: 48px;
+            text-align: center;
+            border: 1px solid #e0b05a55;
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.6);
+        }
+        .art-showcase h3 {
+            font-size: 2rem;
+            color: #e0b05a;
+            margin-bottom: 0.5rem;
+        }
+        .art-showcase > p {
+            margin-bottom: 1.5rem;
+            color: #bbb;
+        }
+        .art-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .art-card {
+            background: #1e1e1e;
+            border-radius: 32px;
+            padding: 1rem;
+            width: 260px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .art-card:hover {
+            transform: translateY(-8px);
+            border: 1px solid #e0b05a;
+        }
+        .art-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 24px;
+            border: 2px solid #e0b05a;
+        }
+        .art-card p {
+            margin-top: 0.8rem;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .art-price {
+            color: #e0b05a;
+            font-weight: 800;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: #111111;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.7);
+            border: 1px solid #2a2a2a;
+            transform: translateY(0);
+        }
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 35px -12px rgba(224,176,90,0.3);
+            border-color: #e0b05a;
+        }
+        .card-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .product-card:hover .card-img {
+            transform: scale(1.02);
+        }
+        .card-info {
+            padding: 1.2rem;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .product-category {
+            font-size: 0.75rem;
+            color: #e0b05a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 5px 0;
+        }
+        .price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #f5f2e0;
+        }
+        .btn-card {
+            margin-top: 1rem;
+            background: none;
+            border: 1px solid #e0b05a;
+            padding: 0.5rem;
+            border-radius: 30px;
+            color: #e0b05a;
+            font-weight: 600;
+            transition: 0.2s;
+            width: 100%;
+            cursor: pointer;
+        }
+        .btn-card:hover {
+            background: #e0b05a;
+            color: #0a0a0a;
+        }
+
+        /* footer with address */
+        footer {
+            background: #050505;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+            border-top: 1px solid #e0b05a40;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .footer-col h4 {
+            color: #e0b05a;
+            margin-bottom: 1rem;
+        }
+        .address {
+            font-style: normal;
+            line-height: 1.5;
+            color: #ccc;
+        }
+        .social-icons a {
+            color: #ccc;
+            margin-right: 1rem;
+            font-size: 1.4rem;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            color: #e0b05a;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: #121212;
+            border-radius: 36px;
+            max-width: 360px;
+            width: 90%;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #e0b05a;
+        }
+        @media (max-width: 760px) {
+            .navbar { flex-direction: column; gap: 10px; }
+            .hero-overlay h2 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo-area">
+        <div class="logo-icon">UF</div>
+        <div class="logo-text">
+            <h1>URBAN FUSION</h1>
+            <span>custom ink • streetwear</span>
+        </div>
+    </div>
+    <div class="nav-links">
+        <a href="#" class="active-nav" data-nav="home">Home</a>
+        <a href="#" data-nav="shop">Shop</a>
+        <a href="#" data-nav="art">Custom Art</a>
+        <a href="#" data-nav="contact">Contact</a>
+        <i class="fas fa-shopping-bag cart-icon"></i>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-overlay">
+        <h2>Standalone Categories. Raw Style.</h2>
+        <p>Shoes, Jackets, Hoodies, T-Shirts — plus custom hand-painted art on any garment.</p>
+        <button class="cta-btn" id="exploreBtn">Shop Now →</button>
+    </div>
+</section>
+
+<!-- ART SECTION: custom art on shirts/pants (visible & standalone) -->
+<div class="art-showcase" id="customArtSection">
+    <h3><i class="fas fa-palette"></i> ✦ Custom Art Studio ✦</h3>
+    <p>Unique hand-painted designs on shirts, jeans, jackets, hoodies — your idea becomes wearable art.</p>
+    <div class="art-grid">
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&auto=format" alt="Painted shirt">
+            <p>🎨 Painted Denim Jacket</p>
+            <div class="art-price">from R790</div>
+        </div>
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500&auto=format" alt="Custom tee">
+            <p>🖌️ Graphic Art Tee</p>
+            <div class="art-price">from R450</div>
+        </div>
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?w=500&auto=format" alt="Hand painted pants">
+            <p>✨ Splatter Art Pants</p>
+            <div class="art-price">from R850</div>
+        </div>
+        <div class="art-card">
+            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&auto=format" alt="Hoodie art">
+            <p>🔥 Custom Airbrush Hoodie</p>
+            <div class="art-price">from R990</div>
+        </div>
+    </div>
+</div>
+
+<div class="categories-section">
+    <div class="filter-buttons" id="filterContainer">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="shoes">👟 Shoes</button>
+        <button class="filter-btn" data-category="jackets">🧥 Jackets</button>
+        <button class="filter-btn" data-category="hoodies">🪢 Hoodies</button>
+        <button class="filter-btn" data-category="tshirts">👕 T-Shirts</button>
+    </div>
+</div>
+
+<div class="products-grid" id="productsGrid"><hh/div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>URBAN FUSION</h4>
+            <p>Authentic streetwear + custom art studio.<br>Based in the heart of creativity.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Visit Us</h4>
+            <address class="address">
+                12 Loop Street, Cape Town<br>
+                8001, South Africa<br>
+                <i class="fas fa-phone-alt"></i> +27 21 012 3456<br>
+                <i class="fas fa-envelope"></i> hello@urbanfusion.co.za
+            </address>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem; font-size: 0.8rem; color: #888;">
+        © 2025 URBAN FUSION — All icons & designs inspired by original culture.
+    </div>
+</footer>
+
+<!-- MODAL for add to cart -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <span style="float: right; font-size: 28px; cursor: pointer;" id="closeModalBtn">&times;</span>
+        <i class="fas fa-check-circle" style="font-size: 3rem; color:#e0b05a; margin: 1rem 0;"></i>
+        <h3 style="margin: 0.5rem 0;">Added to bag</h3>
+        <p id="modalProductName"></p>
+        <button class="cta-btn" style="margin-top: 20px;" id="modalContinueBtn">Continue Shopping</button>
+    </div>
+</div>
+
+<script>
+    // ---------- PRODUCT DATA (STANDALONE CATEGORIES: shoes, jackets, hoodies, tshirts) ----------
+    const products = [
+        // SHOES (alone)
+        { id: 1, name: "Matrix Low Top", category: "shoes", price: 1899, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format", brand: "White/Black" },
+        { id: 2, name: "Fusion Runners", category: "shoes", price: 2149, image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&auto=format", brand: "Neo red" },
+        { id: 3, name: "Urban Mids", category: "shoes", price: 1799, image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&auto=format", brand: "Shadow grey" },
+        { id: 4, name: "Retro Court High", category: "shoes", price: 1999, image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&auto=format", brand: "Black/Gold" },
+        
+        // JACKETS (standalone)
+        { id: 5, name: "Bomber Varsity Jacket", category: "jackets", price: 2499, image: "https://images.unsplash.com/photo-1551028719-00167b16eac1?w=500&auto=format", brand: "Navy/Orange" },
+        { id: 6, name: "Technical Shell Jacket", category: "jackets", price: 2899, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&auto=format", brand: "Dark khaki" },
+        { id: 7, name: "Denim Trucker Jacket", category: "jackets", price: 1899, image: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=500&auto=format", brand: "Indigo wash" },
+        { id: 8, name: "Leather Racer Jacket", category: "jackets", price: 3899, image: "https://images.unsplash.com/photo-1551028719-00167b16eac1?w=500&auto=format", brand: "Black premium" },
+        
+        // HOODIES (standalone)
+        { id: 9, name: "Oversized Essential Hoodie", category: "hoodies", price: 1099, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&auto=format", brand: "Classic Black" },
+        { id: 10, name: "Fusion Embroidered Hoodie", category: "hoodies", price: 1349, image: "https://images.unsplash.com/photo-1578587018452-892bacefd3f2?w=500&auto=format", brand: "Clay beige" },
+        { id: 11, name: "Urban Camo Hoodie", category: "hoodies", price: 1499, image: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=500&auto=format", brand: "Green wash" },
+        { id: 12, name: "Half-Zip Pullover", category: "hoodies", price: 1249, image: "https://images.unsplash.com/photo-1608063615781-18bb4f0f248b?w=500&auto=format", brand: "Heather grey" },
+        
+        // T-SHIRTS (standalone)
+        { id: 13, name: "Script Logo Tee", category: "tshirts", price: 499, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&auto=format", brand: "Minimal white" },
+        { id: 14, name: "Graphic Acid Tee", category: "tshirts", price: 599, image: "https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=500&auto=format", brand: "Vintage wash" },
+        { id: 15, name: "Oversized Slub Tee", category: "tshirts", price: 549, image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&auto=format", brand: "Black/Stone" },
+        { id: 16, name: "Pocket Basic Tee", category: "tshirts", price: 399, image: "https://images.unsplash.com/photo-1586363104861-3a5e2ab9d7cb?w=500&auto=format", brand: "Charcoal" }
+    ];
+
+    const productsGrid = document.getElementById('productsGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    let activeCategory = 'all';
+
+    // Modal logic
+    const modal = document.getElementById('productModal');
+    const modalProductNameSpan = document.getElementById('modalProductName');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalContinueBtn = document.getElementById('modalContinueBtn');
+
+    function showModal(productName) {
+        modalProductNameSpan.innerText = productName;
+        modal.style.display = 'flex';
+    }
+    function hideModal() { modal.style.display = 'none'; }
+    closeModalBtn.addEventListener('click', hideModal);
+    modalContinueBtn.addEventListener('click', hideModal);
+    window.addEventListener('click', (e) => { if(e.target === modal) hideModal(); });
+
+    // Render products with ZAR currency
+    function renderProducts() {
+        let filtered = products;
+        if(activeCategory !== 'all') {
+            filtered = products.filter(p => p.category === activeCategory);
+        }
+        if(filtered.length === 0) {
+            productsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">✨ No items in this category — explore more fresh styles ✨</div>`;
+            return;
+        }
+        let html = '';
+        filtered.forEach(prod => {
+            let categoryLabel = '';
+            if(prod.category === 'shoes') categoryLabel = 'SNEAKERS';
+            else if(prod.category === 'jackets') categoryLabel = 'JACKET';
+            else if(prod.category === 'hoodies') categoryLabel = 'HOODIE';
+            else categoryLabel = 'T-SHIRT';
+            html += `
+                <div class="product-card" data-id="${prod.id}">
+                    <img class="card-img" src="${prod.image}" alt="${prod.name}" loading="lazy">
+                    <div class="card-info">
+                        <div class="product-category">${categoryLabel}</div>
+                        <div class="product-title">${prod.name}</div>
+                        <div class="price">R ${prod.price.toLocaleString()}</div>
+                        <button class="btn-card add-to-cart" data-name="${prod.name}" data-id="${prod.id}">Quick Add +</button>
+                    </div>
+                </div>
+            `;
+        });
+        productsGrid.innerHTML = html;
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const name = btn.getAttribute('data-name');
+                showModal(name);
+            });
+        });
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if(e.target.classList.contains('add-to-cart')) return;
+                const id = card.getAttribute('data-id');
+                const found = products.find(p => p.id == id);
+                if(found) showModal(found.name);
+            });
+        });
+    }
+
+    // Filter event
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = btn.getAttribute('data-category');
+            renderProducts();
+            productsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // Explore button scroll
+    document.getElementById('exploreBtn').addEventListener('click', () => {
+        document.querySelector('.products-grid').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Active nav highlight simulation (simple)
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            navLinks.forEach(l => l.classList.remove('active-nav'));
+            link.classList.add('active-nav');
+            if(link.getAttribute('data-nav') === 'art') {
+                document.getElementById('customArtSection').scrollIntoView({ behavior: 'smooth' });
+            } else if(link.getAttribute('data-nav') === 'shop') {
+                document.querySelector('.categories-section').scrollIntoView({ behavior: 'smooth' });
+            } else if(link.getAttribute('data-nav') === 'contact') {
+                document.querySelector('footer').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Cart icon interactive
+    document.querySelector('.cart-icon').addEventListener('click', () => {
+        alert("🛒 Your cart is waiting — add some exclusive gear!");
+    });
+
+    renderProducts();
+</script>
+</body>
+</html>
